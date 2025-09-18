@@ -11,10 +11,12 @@
   dream.unix
   dream-pure
   dream.sql
+  eio_main
   fmt.tty
   graphql-lwt
   logs
   lwt
+  lwt_eio
   lwt.unix
   mirage-crypto-rng.unix
   ptime.clock.os

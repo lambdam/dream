@@ -749,7 +749,12 @@ let run
     log "Type Ctrl+C to stop"
   end;
 
-  Lwt_main.run begin
+  log "Running with lwt_eio!";
+
+  Eio_main.run @@ fun env ->
+  Lwt_eio.with_event_loop ~clock:env#clock @@ fun _ ->
+  Lwt_eio.run_lwt @@ fun () ->
+    Eio.traceln "Running with lwt_eio";
     serve_with_maybe_https
       "run"
       ~interface
@@ -761,4 +766,3 @@ let run
       ?certificate_string:None ?key_string:None
       ~builtins
       user's_dream_handler
-  end

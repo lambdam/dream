@@ -8,6 +8,7 @@
   dream-pure
   dream.server
   dream-httpaf
+  eio_main
   gluten
   gluten-lwt-unix
   h2
@@ -16,6 +17,7 @@
   httpun-lwt-unix
   httpun-ws
   lwt
+  lwt_eio
   lwt.unix
   lwt_ssl
   ssl
