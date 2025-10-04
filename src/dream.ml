@@ -54,9 +54,9 @@ let () =
 let now () =
   Ptime.to_float_s (Ptime.v (Ptime_clock.now_d_ps ()))
 
-let () =
-  Random.initialize (fun () ->
-    Mirage_crypto_rng_unix.use_default ())
+(* let () = *)
+(*   Random.initialize (fun () -> *)
+(*     Mirage_crypto_rng_unix.use_default ()) *)
 
 module Session =
 struct
@@ -77,7 +77,6 @@ type route = Router.route
 type 'a message = 'a Message.message
 type client = Message.client
 type server = Message.server
-type 'a promise = 'a Message.promise
 
 
 
